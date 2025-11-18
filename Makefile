@@ -90,6 +90,18 @@ run: docker-build
 	docker run -ti --rm -v ~/.kube:/.kube:ro -v $(PWD):$(WORKDIR) -u $(UID):$(UID) --name $(SERVICE_NAME) -p $(PORT):$(PORT) $(REPOSITORY)-dev ./scripts/run.sh
 
 # Build the production image based on the public one
+.PHONY: image-local
+image-local: deps-development
+	docker build \
+	-t $(SERVICE_NAME) \
+	-t $(SERVICE_NAME):latest \
+	-t $(SERVICE_NAME):$(COMMIT) \
+	-t $(SERVICE_NAME):$(BRANCH) \
+	-f $(APP_DIR)/Dockerfile \
+	.
+
+
+# Build the production image based on the public one
 .PHONY: image
 image: deps-development
 	docker build \
